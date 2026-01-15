@@ -28,6 +28,17 @@ pipeline {
                 sh 'mvn test'
             }
         }
+
+        stage('SonarQube Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'sonar-scanner'
+                    withSonarQubeEnv('SonarQube') {
+                        sh "${scannerHome}/bin/sonar-scanner -Dsonar.projectKey=java-app -Dsonar.java.binaries=target/classes -Dsonar.sources=src/main/java"
+                    }
+                }
+            }
+        }
         
         stage('Package') {
             steps {
